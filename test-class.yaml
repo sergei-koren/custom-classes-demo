@@ -1,0 +1,24 @@
+apiVersion: cloud.google.com/v1
+kind: ComputeClass
+metadata:
+  name: test-class
+spec:
+  priorities:
+  - machineFamily: n4d
+    minCores: 8
+    spot: true
+    maxPodsPerNode: 32
+  - machineFamily: n2d
+    spot: true
+    minCores: 8
+    maxPodsPerNode: 32
+  - machineFamily: e2
+    spot: false
+    maxPodsPerNode: 32
+  activeMigration:
+    optimizeRulePriority: true
+  autoscalingPolicy:
+    consolidationDelayMinutes : 5
+    consolidationThreshold    : 70
+  nodePoolAutoCreation:
+    enabled: true

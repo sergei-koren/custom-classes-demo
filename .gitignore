@@ -1,0 +1,31 @@
+# OS files
+.DS_Store
+Thumbs.db
+db.sqlite3
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# Kubernetes / Local Cluster secrets
+*kubeconfig*
+.kube/
+*.pem
+*.key
+*.crt
+*.env
+*.env.local
+*.env.*.local
+secrets/
+*.secret
+*.secrets
+
+# Temp files
+*.log
+tmp/
+temp/

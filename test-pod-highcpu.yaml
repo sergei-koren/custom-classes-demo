@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helloweb-hc
+  labels:
+    app: hello-hc
+spec:
+  selector:
+    matchLabels:
+      app: hello-hc
+      tier: web
+  template:
+    metadata:
+      labels:
+        app: hello-hc
+        tier: web
+    spec:
+      containers:
+      - name: hello-app
+        image: us-docker.pkg.dev/google-samples/containers/gke/hello-app:1.0
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            cpu: 2000m
+            memory: 400M
